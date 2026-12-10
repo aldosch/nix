@@ -87,7 +87,10 @@
       "karabiner-elements"
       # opencode-desktop removed: redundant with the opencode CLI
       # and it was 427MB of unused GUI.
-      "raycast"
+      "      # tinycast removed: runs from a locally-patched build (~/repos/tinycast,
+      # branch aldo/patches: hides the launcher placeholder + footer action
+      # pill). tinycast-sync merges upstream tags + rebuilds; zap would
+      # otherwise uninstall the locally-built app."
       "rectangle"
       "signal"
       "typora"
@@ -168,6 +171,11 @@
       "deno"
       "fx-agent"
       "oven-sh/bun/bun"
+      # spotatui: terminal music player (Spotify + YouTube + local files +
+      # internet radio in one queue). LargeModGames tap: ships its own
+      # librespot fork and releases faster than the nix cycle. Needs Premium
+      # for Spotify; yt-dlp (common brews) covers the YouTube source.
+      "LargeModGames/spotatui/spotatui"
       # tfenv: terraform version manager. State (installed terraform versions
       # + version pin) lives in ~/.config/tfenv (gitignored).
       "tfenv"
@@ -183,6 +191,7 @@
 
     taps = [
       "oven-sh/bun"
+      "LargeModGames/spotatui"
       "raskrebs/sonar"
       "vjeantet/tap"
       {
