@@ -87,10 +87,10 @@
       "karabiner-elements"
       # opencode-desktop removed: redundant with the opencode CLI
       # and it was 427MB of unused GUI.
-      "      # tinycast removed: runs from a locally-patched build (~/repos/tinycast,
+      # tinycast removed: runs from a locally-patched build (~/repos/tinycast,
       # branch aldo/patches: hides the launcher placeholder + footer action
       # pill). tinycast-sync merges upstream tags + rebuilds; zap would
-      # otherwise uninstall the locally-built app."
+      # otherwise uninstall the locally-built app.
       "rectangle"
       "signal"
       "typora"
@@ -116,6 +116,9 @@
       # self-updates and brew's non-greedy upgrade skips it. Config lives in
       # ~/.config/herdr-app/ (tracked, app-written files gitignored).
       "herdr-app"
+      # lstk: LocalStack CLI v2, from LocalStack's own tap (needs the tap
+      # declared in `taps` below or brew bundle can't resolve the cask).
+      "lstk"
       "microsoft-teams"
       "notion"
       # openchamber: GUI workspace around opencode (openchamber.dev). Requires
@@ -150,6 +153,10 @@
       # was shadowed by fnm in PATH anyway, so nothing used it directly.
       # (sf, which depended on it, was removed at the same time.)
       "poppler"
+      # pnpm: canonical install. Node 26 dropped corepack from its
+      # distribution, so the old corepack-managed pnpm chain is gone. The
+      # fish wrapper blocks self-update; nixx + maintenance upgrade via brew.
+      "pnpm"
       "raskrebs/sonar/sonar"
       "ripgrep"
       "uv"
@@ -194,6 +201,8 @@
       "LargeModGames/spotatui"
       "raskrebs/sonar"
       "vjeantet/tap"
+      # lstk cask (bookOnlyCasks) comes from LocalStack's tap
+      "localstack/homebrew-tap"
       {
         name = "rauchg/typing-stats";
         clone_target = "https://github.com/rauchg/typing-stats";
